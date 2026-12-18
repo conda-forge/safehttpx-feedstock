@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: safehttpx
-  version: "0.2.2"
+  version: "0.2.3"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/safehttpx-${{ version }}.tar.gz
-  sha256: 8aab988fd2b3b2a8b996d963d2a5050dce3577eaf181e284446f32bcb66d7784
+  sha256: dbb6762d69a5b0aa5f06e09330c8616e629af285967e67826ca40657c4ee9fb7
 
 build:
   number: 0
