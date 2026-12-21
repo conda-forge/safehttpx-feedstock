@@ -1,21 +1,20 @@
 schema_version: 1
 
 context:
-  name: safehttpx
-  version: "0.2.3"
+  version: "0.1.9"
 
 package:
-  name: ${{ name|lower }}
+  name: safehttpx
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/safehttpx-${{ version }}.tar.gz
-  sha256: dbb6762d69a5b0aa5f06e09330c8616e629af285967e67826ca40657c4ee9fb7
+  url: https://files.pythonhosted.org/packages/source/s/safehttpx/safehttpx-${{ version }}.tar.gz
+  sha256: 9edb1c4abdcf7ca98ee422f16431713dbcd04ccefcc6a0fd9c42c2d85b47193f
 
 build:
   number: 0
   noarch: python
-  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  script: ${{ PYTHON }} -m pip install . -vv
 
 requirements:
   host:
@@ -24,7 +23,7 @@ requirements:
     - pip
   run:
     - python >=${{ python_min }}
-    - httpx2 >=2.0.0,<3
+    - httpx
 
 tests:
   - python:
@@ -32,7 +31,7 @@ tests:
         - safehttpx
       pip_check: true
       python_version:
-        - ${{ python_min }}.*
+        - ${{ python_min }}
         - "*"
 
 about:
